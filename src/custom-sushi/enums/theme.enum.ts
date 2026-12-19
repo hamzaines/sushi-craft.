@@ -1,0 +1,8 @@
+export enum Theme {
+  HELLO_KITTY = 'HELLO_KITTY',
+  NARUTO = 'NARUTO',
+  POKEMON = 'POKEMON',
+  KUROMI = 'KUROMI',
+  CINNAMOROLL = 'CINNAMOROLL',
+  CUSTOM = 'CUSTOM',
+}
