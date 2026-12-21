@@ -6,8 +6,7 @@ import {
   IsString,
   MinLength,
 } from 'class-validator';
-import { Theme } from '../enums/theme.enum.js';
-
+import { Theme } from '../enums/theme.enum';
 
 export class CreateCustomSushiDto {
   @IsString()
