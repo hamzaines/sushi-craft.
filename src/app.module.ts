@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { CustomSushiModule } from './custom-sushi/custom-sushi.module.js';
+import { SushiTypesModule } from './sushi-types/sushi-types.module.js';
+import { IngredientsModule } from './ingredients/ingredients.module.js';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { CustomSushiModule } from './custom-sushi/custom-sushi.module.js';
       }),
     }),
     CustomSushiModule,
+    IngredientsModule,
+    SushiTypesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
