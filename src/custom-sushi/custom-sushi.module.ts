@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
-import { CustomSushiService } from './custom-sushi.service.js';
-import { CustomSushiController } from './custom-sushi.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { CustomSushi } from './entities/custom-sushi.entity.js';
-TypeOrmModule.forFeature([CustomSushi]);
+import { CustomSushiService } from './custom-sushi.service';
+import { CustomSushiController } from './custom-sushi.controller';
+import { CustomSushi } from './entities/custom-sushi.entity';
+import { CatalogStubService } from './catalog.stub.service';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([CustomSushi])],
   controllers: [CustomSushiController],
-  providers: [CustomSushiService],
+  providers: [CustomSushiService, CatalogStubService],
+  exports: [CustomSushiService],
 })
 export class CustomSushiModule {}

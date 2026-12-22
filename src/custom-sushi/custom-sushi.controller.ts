@@ -1,34 +1,67 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { CustomSushiService } from './custom-sushi.service.js';
-import { CreateCustomSushiDto } from './dto/create-custom-sushi.dto.js';
-import { UpdateCustomSushiDto } from './dto/update-custom-sushi.dto.js';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Headers,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { ApiHeader, ApiTags } from '@nestjs/swagger';
+import { CustomSushiService } from './custom-sushi.service';
+import { CreateCustomSushiDto } from './dto/create-custom-sushi.dto';
+import { UpdateCustomSushiDto } from './dto/update-custom-sushi.dto';
 
+@ApiTags('custom-sushi')
 @Controller('custom-sushi')
 export class CustomSushiController {
   constructor(private readonly customSushiService: CustomSushiService) {}
 
+  private getUserId(userId?: string): string {
+    if (!userId) {
+      throw new BadRequestException(
+        'Header x-user-id obligatoire (temporaire avant JWT)',
+      );
+    }
+    return userId;
+  }
+
   @Post()
-  create(@Body() createCustomSushiDto: CreateCustomSushiDto) {
-    return this.customSushiService.create(createCustomSushiDto);
+  @ApiHeader({ name: 'x-user-id', required: true })
+  create(
+    @Headers('x-user-id') userId: string,
+    @Body() dto: CreateCustomSushiDto,
+  ) {
+    return this.customSushiService.create(this.getUserId(userId), dto);
   }
 
   @Get()
-  findAll() {
-    return this.customSushiService.findAll();
+  @ApiHeader({ name: 'x-user-id', required: true })
+  findAll(@Headers('x-user-id') userId: string) {
+    return this.customSushiService.findAllByUser(this.getUserId(userId));
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.customSushiService.findOne(+id);
+  @ApiHeader({ name: 'x-user-id', required: true })
+  findOne(@Headers('x-user-id') userId: string, @Param('id') id: string) {
+    return this.customSushiService.findOne(id, this.getUserId(userId));
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCustomSushiDto: UpdateCustomSushiDto) {
-    return this.customSushiService.update(+id, updateCustomSushiDto);
+  @Patch(':id/theme')
+  @ApiHeader({ name: 'x-user-id', required: true })
+  updateTheme(
+    @Headers('x-user-id') userId: string,
+    @Param('id') id: string,
+    @Body() dto: UpdateCustomSushiDto,
+  ) {
+    return this.customSushiService.updateTheme(id, this.getUserId(userId), dto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.customSushiService.remove(+id);
+  @ApiHeader({ name: 'x-user-id', required: true })
+  remove(@Headers('x-user-id') userId: string, @Param('id') id: string) {
+    return this.customSushiService.remove(id, this.getUserId(userId));
   }
 }
