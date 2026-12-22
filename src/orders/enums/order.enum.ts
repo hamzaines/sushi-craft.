@@ -1,0 +1,13 @@
+export enum OrderStatus {
+  PENDING = 'PENDING',
+  PREPARING = 'PREPARING',
+  READY = 'READY',
+  DELIVERED = 'DELIVERED',
+  PICKED_UP = 'PICKED_UP',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum OrderType {
+  PICKUP = 'PICKUP',
+  DELIVERY = 'DELIVERY',
+}

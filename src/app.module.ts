@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { CustomSushiModule } from './custom-sushi/custom-sushi.module.js';
 import { SushiTypesModule } from './sushi-types/sushi-types.module.js';
 import { IngredientsModule } from './ingredients/ingredients.module.js';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { IngredientsModule } from './ingredients/ingredients.module.js';
     CustomSushiModule,
     IngredientsModule,
     SushiTypesModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
