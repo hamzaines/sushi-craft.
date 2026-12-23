@@ -6,7 +6,8 @@ import { AppService } from './app.service.js';
 import { CustomSushiModule } from './custom-sushi/custom-sushi.module.js';
 import { SushiTypesModule } from './sushi-types/sushi-types.module.js';
 import { IngredientsModule } from './ingredients/ingredients.module.js';
-
+import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -22,6 +23,8 @@ import { IngredientsModule } from './ingredients/ingredients.module.js';
     CustomSushiModule,
     IngredientsModule,
     SushiTypesModule,
+    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
