@@ -27,8 +27,8 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
-  console.log(`🚀 API: http://localhost:${port}/api`);
-  console.log(`📚 Swagger: http://localhost:${port}/docs`);
+  console.log(` API: http://localhost:${port}/api`);
+  console.log(` Swagger: http://localhost:${port}/docs`);
 }
 
 void bootstrap();
